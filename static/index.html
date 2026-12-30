@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogLens</title>
+<style>
+body{font:15px system-ui,sans-serif;max-width:1000px;margin:auto;padding:16px;background:#f6f7f9;color:#1d2433}
+.box{background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:14px;margin:12px 0}
+button{padding:8px 14px;border-radius:6px;border:1px solid #bbb;background:#fff;cursor:pointer}
+.main{background:#2f5bea;color:#fff;border-color:#2f5bea}
+.tiles{display:flex;gap:10px;flex-wrap:wrap}.tile{flex:1;min-width:130px;background:#fff;border:1px solid #dde1e8;border-radius:8px;padding:10px}
+.tile b{display:block;font-size:24px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:5px;border-bottom:1px solid #e5e7eb;word-break:break-all}
+.row{display:flex;gap:8px;align-items:center}.row i{display:block;height:12px;background:#2f5bea}
+.high{color:#d92d20;font-weight:600}.medium{color:#c97a00;font-weight:600}.small{color:#667085;font-size:12px}
+</style></head><body>
+<h1>🔍 LogLens</h1><p>Upload a web-server log. See who attacked, how, and when.</p>
+<div class="box">
+  <button class="main" id="demo">Load Demo Log</button> or
+  <input type="file" id="file" accept=".log,.txt"> <button id="go">Analyze file</button>
+  <p id="msg" class="small"></p>
+</div>
+<div id="out" hidden>
+  <div class="tiles" id="tiles"></div>
+  <div class="box"><h3>Attacks per hour (UTC)</h3><div id="line"></div></div>
+  <div class="box"><h3>Attack types</h3><div id="types"></div></div>
+  <div class="box"><h3>Top attackers</h3><table id="top"></table></div>
+  <div class="box"><h3>Where from (GeoIP)</h3><div id="geo"></div>
+    <p class="small">Demo IPs are reserved test addresses with no real location, so most show "Unknown".</p></div>
+  <div class="box"><h3>Detections</h3><div style="max-height:280px;overflow:auto"><table id="det"></table></div></div>
+  <div class="box"><h3>Malformed lines (set aside)</h3><table id="bad"></table></div>
+  <div class="box"><button id="ej">Export JSON</button> <button id="ec">Export CSV</button>
+    <p class="small" id="note"></p></div>
+</div>
+<script src="/static/app.js"></script></body></html>
